@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="ru" xmlns:th="http://www.thymeleaf.org"><body><div th:fragment="account" class="form-stack">
+<label>ФИО<input class="form-control" name="fullName" required maxlength="120" placeholder="Иванов Иван Иванович"></label>
+<label>Телефон<input class="form-control" name="phone" type="tel" required maxlength="30" placeholder="+7 900 123-45-67"></label>
+<label>Логин<input class="form-control" name="username" required minlength="3" maxlength="50" pattern="[A-Za-z0-9_.\-]+" autocomplete="username"><small class="muted">Латиница, цифры, точка, дефис и подчёркивание.</small></label>
+<label>Пароль<input class="form-control" name="password" type="password" minlength="6" required autocomplete="new-password"><small class="muted">Не менее 6 символов.</small></label>
+</div></body></html>

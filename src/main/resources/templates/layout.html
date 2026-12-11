@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title,content)">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title th:text="${title + ' — CleanService'}">CleanService</title>
+<link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header class="topbar"><div class="shell nav-wrap">
+<a class="brand" th:href="@{/}"><span>CleanService<small>ХИМЧИСТКА</small></span></a>
+<nav th:if="${current != null}" aria-label="Главное меню">
+<a th:href="@{/}">Обзор</a><a th:href="@{/services}">Услуги</a><a th:href="@{/orders}">Заказы</a>
+<a th:if="${current.role.name() != 'CLIENT'}" th:href="@{/staff/clients}">Клиенты</a>
+<a th:if="${current.role.name() == 'ADMIN'}" th:href="@{/admin/users}">Пользователи</a>
+<a th:if="${current.role.name() == 'ADMIN'}" th:href="@{/admin/statistics}">Статистика</a>
+<a th:href="@{/about}">Об авторе</a></nav>
+<div th:if="${current != null}" class="identity"><a th:href="@{/profile}"><strong th:text="${current.fullName}"></strong><small th:text="${current.role.label}"></small></a><form method="post" th:action="@{/logout}"><button class="btn btn-outline-light btn-sm">Выход</button></form></div>
+</div></header>
+<div class="shell body-wrap">
+<div th:if="${success}" class="notice success" role="status" th:text="${success}"></div>
+<div th:if="${problem}" class="notice danger" role="alert" th:text="${problem}"></div>
+<main th:replace="${content}"></main>
+</div>
+<footer class="shell footer"><span>CleanService · Информационно-справочная система</span></footer>
+</body></html>

@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Регистрация',~{::main})}"><main class="narrow"><section class="panel"><h1>Регистрация</h1><p class="muted">Создайте аккаунт для оформления заказов.</p>
+<form class="form-stack" method="post" th:action="@{/register}">
+<div th:replace="~{fields :: account}"></div><button class="btn btn-primary">Создать аккаунт</button>
+</form><p class="auth-link"><a th:href="@{/login}">Вернуться ко входу</a></p></section></main></html>

@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Оформление заказа',~{::main})}"><main class="narrow"><section class="panel"><a class="back" th:href="@{/orders}">← Заказы</a><h1 th:text="${order.id == null ? 'Новый заказ' : 'Редактирование заказа'}"></h1>
+<p class="muted">Выберите услугу и опишите изделие. Стоимость рассчитывается по каталогу.</p>
+<form class="form-stack" method="post" th:action="${order.id == null ? '/orders/new' : '/staff/orders/'+order.id+'/edit'}">
+<label th:if="${order.id == null and current.role.name()!='CLIENT'}">Клиент<select class="form-select" name="clientId"><option value="">Оформить на себя</option><option th:each="c:${clients}" th:value="${c.id}" th:text="${c.fullName}+' · '+${c.phone}"></option></select></label>
+<label>Услуга<select class="form-select" name="serviceId" required><option value="">Выберите услугу</option><option th:each="s:${services}" th:value="${s.id}" th:selected="${s.id == selectedService}" th:text="${s.name}+' — '+${s.price}+' ₽'"></option></select></label>
+<label>Изделие<input class="form-control" name="itemName" required maxlength="150" th:value="${order.itemName}" placeholder="Например, чёрное пальто"></label><label>Примечание<textarea class="form-control" name="note" rows="4" maxlength="500" th:text="${order.note}" placeholder="Особенности ткани, загрязнения"></textarea></label>
+<button class="btn btn-primary">Сохранить заказ</button></form></section></main></html>

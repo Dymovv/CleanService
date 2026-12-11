@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Обзор',~{::main})}"><main>
+<section class="hero"><div><h1 th:text="'Здравствуйте, ' + ${current.fullName}">Добро пожаловать</h1><p>Управляйте заказами и отслеживайте работу химчистки.</p></div><a class="btn btn-light" th:href="@{/orders/new}">＋ Новый заказ</a></section>
+<div class="metrics"><div class="metric"><span>Всего заказов</span><strong th:text="${orderCount}">0</strong><small>История заказов</small></div><div class="metric"><span>В работе</span><strong th:text="${processing}">0</strong><small>Принятые / в чистке</small></div><div class="metric"><span>Готово к выдаче</span><strong th:text="${ready}">0</strong><small>Можно забрать</small></div><div class="metric"><span>Услуг в каталоге</span><strong th:text="${serviceCount}">0</strong><small>Доступные услуги</small></div></div>
+<section class="panel"><div class="section-head"><div><h2>Последние заказы</h2></div><a th:href="@{/orders}">Все заказы →</a></div>
+<div th:replace="~{order-table :: rows(${recent})}"></div></section></main></html>

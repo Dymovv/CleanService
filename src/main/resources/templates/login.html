@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="ru" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Вход',~{::main})}"><main class="auth-wrap">
+<section class="auth-card"><h1>Добро пожаловать</h1><p class="muted">Войдите, чтобы управлять заказами и услугами химчистки.</p>
+<div class="notice danger" th:if="${param.error}">Неверный логин или пароль.</div><div class="notice success" th:if="${param.logout}">Вы вышли из системы.</div>
+<form th:action="@{/login}" method="post" class="form-stack"><label>Логин<input class="form-control" name="username" required autofocus autocomplete="username"></label><label>Пароль<input class="form-control" name="password" type="password" required autocomplete="current-password"></label><button class="btn btn-primary w-100">Войти</button></form>
+<p class="auth-link">Нет учётной записи? <a th:href="@{/register}">Зарегистрироваться</a></p></section>
+<aside class="auth-side"><h2>Чистота в каждом заказе.</h2><p>Каталог услуг, прозрачные статусы и удобная история — всё в одном месте.</p><div class="decor">✦</div></aside>
+</main></html>
