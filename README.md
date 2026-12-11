@@ -42,7 +42,7 @@ Docker запустит PostgreSQL и создаст базу при перво�
 **Через IntelliJ IDEA**
 
 1. Через **File → Open** откройте папку с `pom.xml`.
-2. Выберите JDK 21 в настройках проекта и дождитесь загрузки зависимостей Maven.
+2. Выберите JDK 21 в настройках проекта и дождитесь загрузки зависимостей Maven. Если класс запуска недоступен, откройте pom.xml через **File → Open → Open as Project** и укажите **Project SDK** в **Project Structure → Modules → Dependencies**.
 3. Откройте [DrycleaningApplication.java](src/main/java/com/drycleaning/DrycleaningApplication.java) и нажмите зелёную стрелку рядом с методом `main`.
 
 **Или через терминал** в папке с `pom.xml`, если Maven установлен отдельно
