@@ -1,0 +1,12 @@
+target/
+*.jar
+.idea/
+*.iml
+*.log
+.DS_Store
+.env
+.env.*
+author.properties
+pgdata/
+
+!docs/postgresql-smoke.log
